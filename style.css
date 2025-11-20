@@ -898,3 +898,168 @@ textarea {
   height: 18px;
 }
 
+/* ===============================
+   Mobile fixes (phones)
+   =============================== */
+
+@media (max-width: 640px) {
+  /* Make sections breathe on small screens */
+  section {
+    margin-left: 16px;
+    margin-right: 16px;
+    padding: 40px 0;
+  }
+
+  /* Hero: stack image under text, center everything */
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: left;
+    gap: 20px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Skills: single column so bars don’t squish */
+  .skills {
+    grid-template-columns: 1fr;
+  }
+
+  /* Highlights + projects cards: one per row */
+  .highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Certificates slider: smaller cards on mobile */
+  #Certifications .cert-row .card {
+    flex: 0 0 240px;
+    max-width: 240px;
+    height: auto;   /* allow height to grow with content */
+  }
+
+  /* Certificates arrows: bring them inside a bit */
+  #Certifications .scroll-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+
+  #Certifications .left-btn {
+    left: -8px;
+  }
+
+  #Certifications .right-btn {
+    right: -8px;
+  }
+
+  /* Chat bubble: a bit smaller on mobile */
+  .chat-toggle {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Prevent tiny horizontal scroll from small overflows */
+body {
+  overflow-x: hidden;
+}
+
+
+/* ===============================
+   Mobile layout tweaks
+   =============================== */
+@media (max-width: 640px) {
+
+  /* Remove huge side margins + vertical gaps */
+  section {
+    margin-left: 12px;
+    margin-right: 12px;
+    padding: 36px 0;
+  }
+
+  /* Hero: single column + buttons full width */
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 32px;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* About paragraph a bit smaller on phones */
+  .subtitle,
+  #about p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  /* Skills + languages: 1 column */
+  .skills {
+    grid-template-columns: 1fr;
+  }
+
+  /* Highlights + project cards: 1 per row */
+  .highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Project cards: slightly rounder, less tall */
+  .card {
+    border-radius: 22px;
+  }
+
+  /* Certificates slider: smaller cards, arrows closer */
+  #Certifications .cert-row .card {
+    flex: 0 0 250px;
+    max-width: 250px;
+  }
+
+  #Certifications .scroll-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+
+  #Certifications .left-btn {
+    left: -8px;
+  }
+
+  #Certifications .right-btn {
+    right: -8px;
+  }
+
+  /* Chat button a bit smaller on small screens */
+  .chat-toggle {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Prevent sideways scrolling caused by tiny overflows */
+body {
+  overflow-x: hidden;
+}
