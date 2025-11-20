@@ -1,0 +1,900 @@
+/* ===============================
+   1. Root variables & global reset
+   =============================== */
+
+:root {
+  --bg: #0e0f13;
+  --card: #141723;
+  --muted: #8a93a6;
+  --text: #e8ecf3;
+  --accent: #6ee7ff;
+  --accent-2: #a78bfa;
+  --ring: rgba(110, 231, 255, 0.45);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --radius: 22px;
+}
+
+/* Basic reset */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, #0b0c10, #0f1220);
+  color: var(--text);
+  font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Layout container */
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+/* ===============================
+   2. Header & Navigation
+   =============================== */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(14, 15, 19, 0.75);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+}
+
+.brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 4px 18px rgba(167, 139, 250, 0.4);
+}
+
+.brand strong {
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.links {
+  display: flex;
+  gap: 18px;
+}
+
+.links a {
+  opacity: 0.9;
+}
+
+.links a:hover {
+  opacity: 1;
+}
+
+/* Header CTA button */
+.cta {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #0b0c10;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(110, 231, 255, 0.25);
+}
+
+/* ===============================
+   3. Buttons (global)
+   =============================== */
+
+.ghost {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 10px 16px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+}
+
+/* Primary button (used for hero + contact) */
+.btn.primary {
+  width: 150px;
+  margin-left: 20px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #0b0c10;
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+/* Smaller primary button inside contact section */
+#contact .btn.primary {
+  font-size: 0.9rem;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+
+/* ===============================
+   4. Hero section
+   =============================== */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+  align-items: center;
+  padding: 56px 0 24px;
+}
+
+.title {
+  font-size: clamp(34px, 6vw, 60px);
+  line-height: 1.05;
+  margin: 0 0 12px;
+  font-weight: 800;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: clamp(14px, 2.2vw, 18px);
+  max-width: 60ch;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* Hero image card */
+.hero-visual {
+  position: relative;
+}
+
+.card3d {
+  border-radius: var(--radius);
+  padding: 14px;
+  background:
+    radial-gradient(1200px 600px at 20% -10%, rgba(110, 231, 255, 0.12), transparent 40%),
+    linear-gradient(180deg, #15182a, #111425);
+  box-shadow: var(--shadow);
+  transform: rotateX(6deg) rotateY(-8deg);
+  transform-style: preserve-3d;
+}
+
+.avatar {
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Hero badge under the avatar */
+.badge {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 14px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.badge b {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ===============================
+   5. Sections & typography
+   =============================== */
+
+section {
+  margin-left: 50px;
+  margin-right: 50px;
+  padding: 54px 0;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 4vw, 36px);
+}
+
+p.lead {
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
+/* ===============================
+   6. About highlights
+   =============================== */
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.hi {
+  background: linear-gradient(180deg, #151829, #121423);
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.15s ease;
+}
+
+.hi:hover {
+  transform: translateY(-4px);
+}
+
+.hi small {
+  color: var(--muted);
+}
+
+.hi b {
+  font-size: 18px;
+}
+
+/* ===============================
+   7. Skills section
+   =============================== */
+
+.skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.skill {
+  background: #121423;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 16px;
+  border-radius: 16px;
+}
+
+.skill header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+/* Skill bar */
+.bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #0c0e16;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.fill {
+  height: 100%;
+  width: 0%; /* animated via JS */
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+/* ===============================
+   8. Projects grid & cards
+   =============================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.card {
+  background: #121423;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.thumb {
+  height: 150px;
+  background: linear-gradient(135deg, #1f2439, #151928);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.tag {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Ensure actions stay at bottom of card */
+.card-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+}
+
+/* Clamp title & description lines */
+.card-body b {
+  display: -webkit-box;
+  display: box;
+  -webkit-box-orient: vertical;
+  box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow: hidden;
+}
+
+/* Override the 2-line clamp for Read More text */
+.card-body p.desc {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  overflow: hidden;
+}
+
+
+/* ===============================
+   9. Panels & forms
+   =============================== */
+
+.panel {
+  background: #121423;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.panel a {
+  display: inline-block;
+}
+
+/* Contact form fields */
+form {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0b0e16;
+  color: var(--text);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Contact helper text (matches your HTML class) */
+.section_message {
+  text-align: center;
+  margin: 40px 0;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+/* ===============================
+   10. Chat widget
+   =============================== */
+
+.chat {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+}
+
+.chat-window {
+  display: none;
+  width: 290px;
+  background: #0f1220;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.chat-header {
+  padding: 10px 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #0b0c10;
+  font-weight: 800;
+}
+
+.chat-body {
+  padding: 12px;
+  max-height: 260px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bubble {
+  padding: 10px 12px;
+  border-radius: 12px;
+  max-width: 85%;
+}
+
+.me {
+  align-self: flex-end;
+  background: #1b2135;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bot {
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.chat-input {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: #0f1220;
+}
+
+.chat-input input {
+  flex: 1;
+}
+
+.chat-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #0b0c10;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 16px;
+  font-weight: 800;
+  box-shadow: 0 12px 26px rgba(110, 231, 255, 0.35);
+  cursor: pointer;
+}
+
+/* ===============================
+   11. Responsive breakpoints
+   =============================== */
+
+
+
+@media (max-width: 980px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .highlights {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .links {
+    display: none;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .highlights {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .skills {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}
+
+   .desc {
+  max-height: 45px;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.desc.open {
+  max-height: 500px;
+}
+
+.read-more {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+/* Horizontal certificate row */
+.cert-row-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.cert-row {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 10px 0;
+}
+
+.cert-row::-webkit-scrollbar {
+  height: 6px;
+}
+
+.cert-row::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+/* arrow buttons */
+.scroll-btn {
+  background: var(--accent);
+  border: none;
+  color: #0b0c10;
+  font-size: 22px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 20;
+}
+
+.left-btn {
+  margin-right: 10px;
+}
+
+.right-btn {
+  margin-left: 10px;
+}
+
+/* Fix certificate images (they are vertical, not 16:9) */
+#Certifications .thumb {
+  height: auto;
+  aspect-ratio: unset;
+}
+
+#Certifications .thumb img {
+  width: 100%;
+  height: auto;
+  object-fit: contain; /* no cropping */
+  padding: 10px;
+}
+
+
+/* Allow full certificate titles */
+#Certifications .card-body b {
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  display: block;
+  white-space: normal;
+}
+
+/* Make scroll buttons perfectly centered vertically */
+.cert-row-wrapper {
+  position: relative;
+}
+
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+.left-btn {
+  left: -20px;
+}
+
+.right-btn {
+  right: -20px;
+}
+
+/* Make all certification cards equal height */
+#Certifications .cert-track .card {
+  height: 400px; /* adjust if you want bigger/smaller */
+  min-width: 260px; /* fixed width for slider alignment */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Make all certificate images same height */
+#Certifications .thumb {
+  height: 160px;       /* FIXED image box height */
+  width: 100%;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+#Certifications .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* crop nicely, keeps ratio */
+  border-radius: 0;
+  padding: 0;
+}
+
+/* Ensure card-body takes remaining height */
+#Certifications .card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Push buttons to bottom */
+#Certifications .card-actions {
+  margin-top: auto;
+}
+
+/* ===============================
+   Certifications slider – modern layout
+   =============================== */
+
+#Certifications .cert-row-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Horizontal scroll track */
+#Certifications .cert-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 12px 4px 16px;
+}
+
+/* hide ugly scrollbar (still scrollable) */
+#Certifications .cert-row::-webkit-scrollbar {
+  height: 6px;
+}
+#Certifications .cert-row::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.18);
+  border-radius: 4px;
+}
+
+/* Uniform certificate cards */
+#Certifications .cert-row .card {
+  flex: 0 0 280px;            /* fixed width */
+  max-width: 280px;
+  height: 380px;              /* fixed height for all */
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: #101321;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.45);
+  scroll-snap-align: start;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#Certifications .cert-row .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+}
+
+/* Unified image area */
+#Certifications .thumb {
+  height: 130px;
+  width: 100%;
+  background: #05060b;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  overflow: hidden;
+}
+
+#Certifications .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;       /* shows whole logo / cert */
+  padding: 10px;
+}
+
+/* Body fills remaining space */
+#Certifications .card-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+/* Titles – full, no "..." clipping */
+#Certifications .card-body b {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.2;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  white-space: normal;
+}
+
+/* Provider line */
+#Certifications .tag {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Description with Read More */
+#Certifications .card-body p.desc {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-top: 4px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;     /* collapsed: 2 lines */
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+#Certifications .card-body p.desc.open {
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+}
+
+#Certifications .read-more {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* Button area sticks to bottom of card */
+#Certifications .card-actions {
+  margin-top: auto;
+}
+
+/* Scroll arrows – floating, centered */
+#Certifications .scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #020308;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(110,231,255,0.4);
+}
+
+#Certifications .left-btn {
+  left: -18px;
+}
+
+#Certifications .right-btn {
+  right: -18px;
+}
+
+/* Slightly smaller cards on small screens */
+@media (max-width: 768px) {
+  #Certifications .cert-row .card {
+    flex: 0 0 240px;
+    max-width: 240px;
+    height: 360px;
+  }
+
+  #Certifications .scroll-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+}
+
+.subheading {
+  margin-top: 24px;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.btn.linkedin {
+  background: #0A66C2;
+  color: white;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+}
+
+.btn.linkedin:hover {
+  background: #004182;
+  transform: translateY(-2px);
+}
+
+.btn.linkedin .icon {
+  width: 18px;
+  height: 18px;
+}
+
