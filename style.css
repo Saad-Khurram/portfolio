@@ -1063,3 +1063,90 @@ body {
 body {
   overflow-x: hidden;
 }
+
+/* ======================================
+   MOBILE LAYOUT FIX – Desktop-like look
+   ====================================== */
+@media (max-width: 768px) {
+
+  /* Reduce section side padding to keep things centered */
+  section {
+    margin-left: auto;
+    margin-right: auto;
+    width: 92%;
+  }
+
+  /* About section: reduce width of long paragraphs */
+  #about p {
+    max-width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.55;
+    font-size: 1rem;
+  }
+
+  /* Align ABOUT section similar to desktop */
+  #about .container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    text-align: left;
+  }
+
+  /* Make the image smaller (like desktop proportion) */
+  #about img {
+    width: 75%;
+    max-width: 340px;
+    border-radius: 22px;
+  }
+
+  /* Center collaboration badge under image */
+  .collaboration-badge {
+    text-align: center;
+    width: auto;
+    margin: 10px auto 0 auto;
+  }
+
+  /* Make hero section look closer to desktop */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .hero .actions {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .hero .actions .btn {
+    width: auto;
+    padding: 12px 18px;
+  }
+
+  /* Reduce card width so they resemble desktop look */
+  .card {
+    border-radius: 20px;
+    width: 100%;
+  }
+
+  .card-body {
+    padding: 18px;
+  }
+
+  /* Make the project images not too tall on mobile */
+  .thumb {
+    height: 180px !important;
+  }
+
+  /* Skills and languages – match desktop spacing */
+  .skills {
+    width: 100%;
+    gap: 18px;
+  }
+}
